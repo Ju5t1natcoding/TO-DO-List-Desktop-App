@@ -78,8 +78,8 @@ def add_task():
         return
 
     var = tk.BooleanVar()
-    cb = tk.Checkbutton(scrlfr, text = ipt.get(), font = ("Helvetica", 14), variable = var, bg = '#0D1117', fg = "white", selectcolor = '#0D1117', activebackground = '#0D1117', activeforeground = "white")
-    cb.pack(pady = 5)
+    cb = tk.Checkbutton(scrlfr, text = ipt.get(), font = ("Helvetica", 14), variable = var, bg = '#0D1117', fg = "white", selectcolor = '#0D1117', activebackground = '#0D1117', activeforeground = "white", anchor = 'w')
+    cb.pack(pady = 5, fill = 'x', padx = 10)
 
     task.append((cb, var))
     ipt.delete(0, tk.END)

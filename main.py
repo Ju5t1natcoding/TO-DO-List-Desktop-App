@@ -6,6 +6,8 @@ from tkinter import messagebox, ttk
 import threading
 import time
 import plyer # pip install plyer
+import json
+import os
 
 def rem():
     try:
@@ -73,6 +75,29 @@ canvas.bind('<Leave>', unbind_mousewheel)
 separator = tk.Frame(win, bg = '#0D1117')
 separator.pack(fill = 'x', padx = 20, pady = 10)
 
+def load_tasks():
+    try:
+        with open("tasks.json", "r", encoding = "utf-8") as f:
+            tasks = json.load(f)
+
+        for t in tasks:
+            var = tk.BooleanVar()
+            cb = tk.Checkbutton(scrlfr, text = t, font = ("Helvetica", 14), variable = var, bg = '#0D1117', fg = "white", selectcolor = '#0D1117', activebackground = '#0D1117', activeforeground = "white", anchor = 'w')
+            cb.pack(pady = 5, fill = 'x', padx = 10)
+
+            task.append((cb, var))
+
+        canvas.configure(scrollregion = canvas.bbox("all"))
+        canvas.yview_moveto(1.0)
+    except FileNotFoundError:
+        pass
+    except json.JSONDecodeError:
+        messagebox.showerror("Error", "Failed to load tasks. The tasks file is corrupted.")
+    except Exception as e:
+        messagebox.showerror("Error", f"An unexpected error occurred: {e}")
+
+load_tasks()
+
 def add_task():
     if (ipt.get() == ""):
         return
@@ -130,6 +155,14 @@ def if_remove():
 def quit_app():
     global stop_thread
     stop_thread = True
+
+    def save():
+        tasks_to_save = [cb.cget("text") for cb, var in task]
+
+        with open("tasks.json", "w", encoding = "utf-8") as f:
+            json.dump(tasks_to_save, f, ensure_ascii = False, indent = 2)
+
+    save()
     win.quit()
     win.destroy()
 
